@@ -13,6 +13,10 @@ Optional:
     - definition (block):
         - content (optional)
         - s3_location (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -27,6 +31,11 @@ EOT
       content     = optional(string)
       s3_location = optional(string)
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

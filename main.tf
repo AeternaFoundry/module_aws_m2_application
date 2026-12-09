@@ -16,5 +16,14 @@ resource "aws_m2_application" "m2_applications" {
       s3_location = definition.value.s3_location
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
